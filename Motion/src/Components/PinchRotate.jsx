@@ -2,7 +2,7 @@
 import { useState } from "react"
 import React from 'react'
 import { animate } from "motion"
-import { motion, useMotionValue,  useTransform, useMotionValueEvent } from "motion/react"
+import { motion, useMotionValue, useTransform, useMotionValueEvent, LazyMotion, pinchFeatures } from "motion/react"
 const PinchRotate = () => {
   const rotate = useMotionValue(0)
   const scale = useMotionValue(1)
@@ -36,8 +36,8 @@ const PinchRotate = () => {
       const currentX = moveEvent.clientX
 
       const current_movement = currentX - startX;
-      rotate.set(startroute-current_movement/pixelsPerDegree)
-      
+      rotate.set(startroute - current_movement / pixelsPerDegree)
+
       animate(scale, 1.1, {
         duration: 0.2,
       })
@@ -61,9 +61,9 @@ const PinchRotate = () => {
     dial_element.addEventListener("pointermove", move)
     dial_element.addEventListener('pointerup', Handlepointer_up)
 
-
-
   }
+
+
 
 
   // event kia hota ha?  event aik object ha jo user ka wo data store krta ha jo user browser ka oper kr rhqa hota ha jasa e.g: button ko click krna ya draging krna ya jasa ab hmm jo animation create kr rha hain is ma jo user action kra ga dial ko aga picha krna ya sbbb event ma store hota ha
@@ -71,6 +71,7 @@ const PinchRotate = () => {
 
 
   return (
+    <LazyMotion features={pinchFeatures}>
     <div className="min-h-screen bg-[#101210] flex justify-center items-center p-6">
 
 
@@ -83,6 +84,11 @@ const PinchRotate = () => {
             style={{
               rotate,
               scale
+            }}
+            pinch={{
+              rotate: { snap: 90 },
+              scale: false,
+              pan: false
             }}
             className="w-[72%] aspect-square object-cover rounded-xl block"
           />
@@ -119,6 +125,7 @@ const PinchRotate = () => {
       </div>
 
     </div>
+    </LazyMotion>
   )
 }
 
