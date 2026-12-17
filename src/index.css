@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* Don't add any CSS in here, this is just a point to import tailwind,  */
+
+/* Create your specific CSS file, for example, if you are supposed to create a framer-motion animation, create a file called framer-motion.css at src/assets/styles/ */
+
+/* For every animation you create, add a single one off comment as "rotation-animation", don't bloat this place with comments, don't delete these commens either */
